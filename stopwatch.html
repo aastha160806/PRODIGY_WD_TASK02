@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2 id="time">00:00:00</h2>
+
+<button onclick="start()">Start</button>
+<button onclick="stop()">Stop</button>
+<button onclick="reset()">Reset</button>
+
+<script>
+let sec = 0, timer = null;
+
+function format(n) {
+  return n < 10 ? "0" + n : n;
+}
+
+function update() {
+  let h = format(Math.floor(sec / 3600));
+  let m = format(Math.floor((sec % 3600) / 60));
+  let s = format(sec % 60);
+  document.getElementById("time").innerText = h + ":" + m + ":" + s;
+}
+
+function start() {
+  if (timer === null) {
+    timer = setInterval(() => {
+      sec++;
+      update();
+    }, 1000);
+  }
+}
+
+function stop() {
+  clearInterval(timer);
+  timer = null;
+}
+
+function reset() {
+  stop();
+  sec = 0;
+  update();
+}
+</script>
+
+</body>
+</html>
